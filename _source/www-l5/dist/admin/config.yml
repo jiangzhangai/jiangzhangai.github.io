@@ -16,26 +16,26 @@ public_folder: "/assets"
 
 collections:
   - name: copy_zh
-    label: 涓枃涓夌瘒
+    label: "中文三篇"
     files:
       - name: home_zh
-        label: 鍗庡鍙ら亾婧簮
+        label: "华夏古道溯源"
         file: "_source/work/playlist/home_zh.txt"
         format: raw
         fields:
-          - { name: body, label: 姝ｆ枃, widget: text }
+          - { name: body, label: "正文", widget: text }
       - name: kaozheng_zh
-        label: 鍏堢Е缁忓吀鑰冭瘉
+        label: "先秦经典考证"
         file: "_source/work/playlist/kaozheng_zh.txt"
         format: raw
         fields:
-          - { name: body, label: 姝ｆ枃, widget: text }
+          - { name: body, label: "正文", widget: text }
       - name: wendao_zh
-        label: 闂亾涓€锛氫粈涔堟槸閬擄紵
+        label: "问道一：什么是道？"
         file: "_source/work/playlist/wendao_001_zh.txt"
         format: raw
         fields:
-          - { name: body, label: 姝ｆ枃, widget: text }
+          - { name: body, label: "正文", widget: text }
 
   - name: copy_en
     label: English
