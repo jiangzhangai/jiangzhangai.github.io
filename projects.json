@@ -10,7 +10,7 @@
   ],
   "thought": [
     { "char": "伏", "charEn": "F", "zh": "伏羲之道", "en": "The Way of Fuxi", "url": "/fu/", "status": "soon" },
-    { "char": "老", "charEn": "L", "zh": "《老子》", "en": "Laozi", "piece": "老", "glyphs": "seal_laozi.js?v=20261101-176" },
+    { "char": "老", "charEn": "L", "zh": "《老子》", "en": "Laozi", "piece": "老", "glyphs": "seal_laozi.js?v=20261212-1" },
     { "char": "庄", "charEn": "Z", "zh": "《庄子》", "en": "Zhuangzi", "piece": "庄" }
   ],
   "canon": [
@@ -23,7 +23,7 @@
     {
       "char": "子", "charEn": "M", "zh": "子", "en": "Masters",
       "children": [
-        { "zh": "《老子》", "en": "Laozi", "piece": "老", "glyphs": "seal_laozi.js?v=20261101-176" },
+        { "zh": "《老子》", "en": "Laozi", "piece": "老", "glyphs": "seal_laozi.js?v=20261212-1" },
         { "zh": "《庄子》", "en": "Zhuangzi", "piece": "庄" },
         { "zh": "《墨子》", "en": "Mozi", "status": "soon" },
         { "zh": "《韩非子》", "en": "Han Feizi", "status": "soon" },
