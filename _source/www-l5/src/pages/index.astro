@@ -30,7 +30,7 @@ const en = (PLAYLIST_EN && PLAYLIST_EN[0]) || [];
   </head>
   <body>
     <div id="root">
-      <App client:idle />
+      <App client:only="react" />
       <div class="static-lead" data-static-lead>
         <h1>中华先秦哲学思想研究</h1>
         <p>{zh[1] || zh[0]}</p>

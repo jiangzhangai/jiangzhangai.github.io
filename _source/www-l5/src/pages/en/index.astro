@@ -28,7 +28,7 @@ const lines = (PLAYLIST_EN && PLAYLIST_EN[0]) || [];
   </head>
   <body>
     <div id="root">
-      <App client:idle initialLang="en" />
+      <App client:only="react" initialLang="en" />
       <div class="static-lead" data-static-lead>
         <h1>Pre-Qin Chinese Philosophy</h1>
         <p>{lines[1] || lines[0]}</p>
