@@ -1,0 +1,45 @@
+---
+import "../styles.css";
+import App from "../app.jsx";
+import { PLAYLIST_ZH, PLAYLIST_EN } from "../data.jsx";
+
+const zh = (PLAYLIST_ZH && PLAYLIST_ZH[0]) || [];
+const en = (PLAYLIST_EN && PLAYLIST_EN[0]) || [];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="中华先秦哲学思想研究与应用。" />
+    <meta property="og:site_name" content="中华先秦哲学思想研究" />
+    <meta property="og:title" content="中华先秦哲学思想研究" />
+    <meta property="og:description" content="中华先秦哲学思想研究与应用。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.jiangzhang.ca/" />
+    <meta name="theme-color" content="#171613" />
+    <link rel="canonical" href="https://www.jiangzhang.ca/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.jiangzhang.ca/" />
+    <link rel="alternate" hreflang="en" href="https://www.jiangzhang.ca/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.jiangzhang.ca/" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="/fonts/fonts.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="/fonts/fonts.css" /></noscript>
+    <title>中华先秦哲学思想研究</title>
+  </head>
+  <body>
+    <div id="root">
+      <App client:idle />
+      <div class="static-lead" data-static-lead>
+        <h1>中华先秦哲学思想研究</h1>
+        <p>{zh[1] || zh[0]}</p>
+      </div>
+    </div>
+    <article hidden aria-hidden="true" data-ssr-content>
+      {zh.map((line) => <p>{line}</p>)}
+      {en.map((line) => <p>{line}</p>)}
+    </article>
+    <noscript>这个网站需要启用 JavaScript。</noscript>
+  </body>
+</html>

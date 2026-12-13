@@ -1,0 +1,61 @@
+{
+  "_note": "书架的唯一项目清单。新增、改名、换网址、上线只改这里。单字讲书：url 为站内书页，本标签页打开；AI 放全部产品：url 为产品站，新标签打开。status: live 可进入；soon 尚未上线，只显示名称。piece：点开名称后再点，在竹简上播放 playlist_zh.json 中 pieces 的同名篇目。charEn：英文页面圆圈里的字母（2026-11-07 John 定），缺省时仍显示 char。书页路径与英文名为 CC 初拟，待 John 审定。",
+  "column": [
+    {
+      "char": "问道", "charEn": "Q", "zh": "问道 · 《老子》初始本决策问答", "en": "Asking the Way",
+      "children": [
+        { "zh": "问道一：什么是道？", "en": "Asking the Way 1: What Is the Dao?", "piece": "问1" }
+      ]
+    }
+  ],
+  "thought": [
+    { "char": "伏", "charEn": "F", "zh": "伏羲之道", "en": "The Way of Fuxi", "url": "/fu/", "status": "soon" },
+    { "char": "老", "charEn": "L", "zh": "《老子》", "en": "Laozi", "piece": "老", "glyphs": "seal_laozi.js?v=20261212-1" },
+    { "char": "庄", "charEn": "Z", "zh": "《庄子》", "en": "Zhuangzi", "piece": "庄" }
+  ],
+  "canon": [
+    {
+      "char": "易", "charEn": "Y", "zh": "易", "en": "Yi",
+      "children": [
+        { "zh": "《四易》", "en": "The Four Yi", "status": "soon" }
+      ]
+    },
+    {
+      "char": "子", "charEn": "M", "zh": "子", "en": "Masters",
+      "children": [
+        { "zh": "《老子》", "en": "Laozi", "piece": "老", "glyphs": "seal_laozi.js?v=20261212-1" },
+        { "zh": "《庄子》", "en": "Zhuangzi", "piece": "庄" },
+        { "zh": "《墨子》", "en": "Mozi", "status": "soon" },
+        { "zh": "《韩非子》", "en": "Han Feizi", "status": "soon" },
+        { "zh": "《孙子兵法》", "en": "The Art of War", "status": "soon" },
+        { "zh": "《公孙龙子》", "en": "Gongsun Longzi", "status": "soon" },
+        { "zh": "《鬼谷子》", "en": "Guiguzi", "status": "soon" },
+        { "zh": "《吕氏春秋》", "en": "Lüshi Chunqiu", "status": "soon" }
+      ]
+    },
+    {
+      "char": "史", "charEn": "H", "zh": "史", "en": "Histories",
+      "children": [
+        { "zh": "《竹书纪年》", "en": "Bamboo Annals", "status": "soon" },
+        { "zh": "《战国策》", "en": "Strategies of the Warring States", "status": "soon" },
+        { "zh": "《五藏山经》", "en": "Classic of the Five Treasuries", "status": "soon" }
+      ]
+    },
+    {
+      "char": "楚", "charEn": "C", "zh": "楚", "en": "Chu",
+      "children": [
+        { "zh": "《离骚》", "en": "Li Sao", "status": "soon" },
+        { "zh": "《天问》", "en": "Tian Wen", "status": "soon" },
+        { "zh": "《九歌》", "en": "Nine Songs", "status": "soon" }
+      ]
+    }
+  ],
+  "commerce": [
+    {
+      "char": "AI", "zh": "商业应用", "en": "Applications",
+      "children": [
+        { "zh": "《老子》决策支持系统", "en": "Laozi Decision Support System", "url": "https://lao.jiangzhang.ca", "status": "live" }
+      ]
+    }
+  ]
+}

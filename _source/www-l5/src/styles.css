@@ -1,0 +1,283 @@
+:root {
+  --paper: #f4efe4;
+  --paper-deep: #e7d2ae;
+  --ink: #27231e;
+  --muted: #7d756a;
+  --text-soft: #574f45;
+  --strip: clamp(42px, 6vw, 84px);
+  --line: rgba(55, 49, 42, 0.15);
+  --grid: rgba(55, 49, 42, 0.08);
+  --accent: #b6532a;
+  --accent-soft: rgba(182, 83, 42, 0.12);
+  --slips: url("/assets/slips-light.svg?v=20261031-170");
+  --slip-ink: #2e2414;
+  --serif: "Source Serif 4", "Noto Serif SC", serif;
+  --sans: "DM Sans", "Noto Sans SC", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  --paper: #171613;
+  --paper-deep: #25211c;
+  --ink: #eee7dc;
+  --muted: #a69e92;
+  --text-soft: #a69e92;
+  --line: rgba(238, 231, 220, 0.16);
+  --grid: rgba(238, 231, 220, 0.07);
+  --accent: #e17a4d;
+  --accent-soft: rgba(225, 122, 77, 0.14);
+  --slips: url("/assets/slips-dark.svg?v=20261031-170");
+  --slip-ink: #1d170c;
+}
+
+* { box-sizing: border-box; }
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+/* Phones must not enlarge the text on their own: the slips are measured from its size. */
+html { scroll-behavior: smooth; background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-weight: 300; }
+/* Under BLOCK_COPY (data.jsx) text can't be selected or long-pressed to copy (app.jsx also blocks copy and the context menu). */
+:root.no-copy body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+:root.no-copy :is(input, textarea) { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; }
+::selection { background: var(--accent); color: #fff; }
+
+.site-header {
+  position: fixed; inset: 0 0 auto; z-index: 50; height: 78px; padding: 0;
+  display: flex; justify-content: flex-start; align-items: center;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(14px);
+}
+.site-header::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--strip); background: var(--paper-deep); border-right: 1px solid var(--line); }
+.header-tools { position: relative; width: var(--strip); display: flex; justify-content: center; align-items: center; gap: 8px; }
+.lang-button { width: 17px; height: 17px; display: grid; place-items: center; padding: 0; border: 1px solid var(--muted); border-radius: 50%; background: transparent; color: var(--ink); box-shadow: 0 0 0 1px var(--paper-deep), 0 0 0 2px var(--muted); font: 600 9px/1 "Noto Serif SC", serif; cursor: pointer; transition: color .25s, border-color .25s, box-shadow .25s, transform .25s; }
+:root[lang="en"] .lang-button { font: 600 10px/1 "Source Serif 4", serif; }
+/* The character in a small ring. app.jsx sets the scale; place-content keeps a character still wider than the ring on its centre. */
+.ring-char { display: block; white-space: nowrap; transform: scale(var(--ring-scale, 1)); }
+.lang-button, .shelf-cell { place-content: center; }
+.lang-button:hover { color: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 1px var(--paper-deep), 0 0 0 2px var(--accent); transform: scale(1.05); }
+.lang-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.theme-button { width: 17px; height: 17px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; box-shadow: 0 0 0 1px var(--paper-deep), 0 0 0 2px var(--muted); padding: 0; cursor: pointer; transition: box-shadow .25s, transform .25s; }
+.theme-button:hover { box-shadow: 0 0 0 1px var(--paper-deep), 0 0 0 2px var(--accent); transform: scale(1.05); }
+.theme-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.taiji { position: relative; display: block; box-sizing: border-box; width: 100%; height: 100%; overflow: hidden; border: 1px solid var(--ink); border-radius: 50%; background: linear-gradient(90deg, var(--ink) 50%, var(--paper) 50%); transition: transform .55s ease; }
+.taiji::before, .taiji::after { content: ""; position: absolute; left: 50%; width: 50%; height: 50%; border-radius: 50%; transform: translateX(-50%); box-sizing: border-box; }
+.taiji::before { top: 0; background: var(--ink); border: 2.5px solid var(--paper); }
+.taiji::after { bottom: 0; background: var(--paper); border: 2.5px solid var(--ink); }
+.taiji.is-dark { transform: rotate(180deg); }
+
+.bookshelf { position: fixed; top: 78px; bottom: 0; left: 0; z-index: 45; width: var(--strip); overflow-y: auto; scrollbar-width: none; padding: 14px 0 24px; cursor: pointer; }
+.bookshelf ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bookshelf ul:not(.shelf-commerce) { gap: 0; }
+.bookshelf ul:not(.shelf-commerce) li + li::before { content: "·"; display: block; color: var(--muted); font: 500 15px/12px "Noto Serif SC", serif; text-align: center; }
+/* The divider sits one menu step lower, as far from the last circle as from AI's circle. */
+.bookshelf .shelf-canon, .bookshelf .shelf-commerce { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); margin-inline: 22%; }
+.shelf-cell { width: 26px; height: 26px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 3px; background: transparent; color: var(--ink); font: 500 15px/1 "Noto Serif SC", serif; cursor: pointer; transition: color .2s, background .2s; }
+.shelf-cell:hover { color: var(--accent); background: var(--paper); }
+.shelf-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* The single characters take the shape and size of the language button, unfilled so nine of them stay light, with a larger area to tap than to see. */
+.shelf-cell::after { content: ""; position: absolute; inset: -6px; }
+.shelf-cell { position: relative; width: 17px; height: 17px; font: 600 9px/1 "Noto Serif SC", serif; border: 1px solid var(--muted); border-radius: 50%; background: transparent; color: var(--ink); box-shadow: 0 0 0 1px var(--paper-deep), 0 0 0 2px var(--muted); transition: color .25s, border-color .25s, box-shadow .25s, transform .25s; }
+.shelf-cell:hover { color: var(--accent); background: transparent; border-color: var(--accent); box-shadow: 0 0 0 1px var(--paper-deep), 0 0 0 2px var(--accent); transform: scale(1.05); }
+/* Two letters take a smaller size to fit the same circle. */
+.shelf-cell.is-latin { font: 600 8px/1 "Source Serif 4", serif; }
+.shelf-cell.is-letter { font: 600 10px/1 "Source Serif 4", serif; }
+/* A name runs down the spine from its cell's own place; the cells below move down to make room. */
+/* Same type as the circles. The box takes its width from the text, so it stays centred when a phone scales text up; the bottom padding allows for the last letter's spacing. */
+.shelf-name { --pad: 4px; position: relative; left: 50%; transform: translateX(-50%); width: max-content; min-width: 17px; padding: var(--pad) 0 calc(var(--pad) - .15em); border-radius: 3px; background: var(--paper); writing-mode: vertical-rl; font: 600 9px/17px "Noto Serif SC", serif; letter-spacing: .15em; cursor: pointer; scroll-margin-bottom: 14px; }
+.shelf-name .shelf-entry b { color: var(--accent); }
+/* Several books under one cell run on down the one strip; the books not yet carried are dim, so a click that plays nothing is no surprise. */
+.shelf-canon .shelf-name { display: flex; gap: 7px; }
+.shelf-canon .shelf-name .shelf-entry.is-soon b { color: var(--text-soft); }
+:root[lang="en"] .shelf-canon .shelf-name { flex-direction: column; gap: 3px; }
+/* The ring stays above its open name, so the name can't be taken for one under the ring before it. */
+.shelf-cell.is-open { color: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 1px var(--paper-deep), 0 0 0 2px var(--accent); }
+.shelf-cell.is-open { margin-inline: auto; }
+.shelf-cell + .shelf-name { margin-top: 5px; }
+:root[lang="en"] .shelf-name { letter-spacing: 0; padding-bottom: var(--pad); }
+.shelf-entry b { display: block; font-weight: 500; color: var(--ink); white-space: nowrap; }
+.shelf-entry a b { transition: color .2s; }
+.shelf-entry a:hover b { color: var(--accent); }
+
+.hero { min-height: 100svh; position: relative; overflow: hidden; overflow: clip; display: grid; place-items: start center; padding: calc(40svh - 40px) clamp(24px, 8vw, 120px) 80px; text-align: center; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+main { position: relative; }
+main::before { content: ""; position: absolute; inset: 0 auto 0 0; z-index: 1; width: var(--strip); background: var(--paper-deep); border-right: 1px solid var(--line); pointer-events: none; }
+.hero-map { position: absolute; inset: 0; opacity: .38; pointer-events: none; }
+.contour { position: absolute; display: block; border: clamp(4px, .6vw, 9px) solid var(--line); border-radius: 50%; }
+.contour-a { width: 110vw; height: 54vw; left: -25vw; top: 18%; transform: rotate(-13deg); }
+.contour-b { width: 75vw; height: 105vw; right: -42vw; top: -15vw; transform: rotate(27deg); }
+.contour-c { width: 55vw; height: 45vw; left: 16vw; bottom: -31vw; }
+.hero-copy { position: relative; width: 100%; min-width: 0; }
+@keyframes breathe { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+.typed { min-height: 30px; margin: 52px auto 0; color: var(--text-soft); font: 400 clamp(16px, 1.6vw, 22px)/1.3 "Pinyon Script", cursive; text-shadow: .25px 0 currentColor; }
+.typed p { margin: 0; }
+.typed.is-fading { opacity: 0; transition: opacity 1.2s ease; }
+:root[lang="zh-CN"] .typed { width: min(30em, 100%); text-align: justify; text-align-last: left; }
+@media (min-width: 621px) { :root[lang="zh-CN"] .typed { width: min(45em, 100%); } }
+.typed-passage { margin-top: 1em !important; }
+:root[lang="zh-CN"] .typed { font: 400 clamp(12px, 1.2vw, 16px)/1.8 "Noto Serif SC", serif; letter-spacing: .08em; text-shadow: none; }
+
+@media (max-width: 620px) {
+  :root { --strip: 38px; }
+  .site-header { height: 66px; }
+  .bookshelf { top: 66px; padding-top: 12px; }
+  .shelf-cell { width: 24px; height: 24px; font-size: 13px; }
+  .shelf-cell { width: 14px; height: 14px; font-size: 7.5px; }
+  .shelf-cell.is-latin { font-size: 6.5px; }
+  .shelf-cell.is-letter { font-size: 8.5px; }
+  .bookshelf .shelf-canon, .bookshelf .shelf-commerce { margin-top: 12px; padding-top: 12px; }
+  .shelf-name { --pad: 3.25px; min-width: 14px; font-size: 7.5px; line-height: 14px; }
+  .bookshelf ul { gap: 4px; }
+  .header-tools { flex-direction: column; gap: 10px; }
+  .theme-button, .lang-button { width: 14px; height: 14px; }
+  .lang-button { font-size: 7.5px; }
+  :root[lang="en"] .lang-button { font-size: 8.5px; }
+  .taiji::before, .taiji::after { border-width: 2px; }
+  .hero { padding-inline: 56px 20px; }
+}
+
+/* Chinese reads like a thread-bound book: spine at the right, then the title, then columns running leftward. */
+:root[lang="zh-CN"] .site-header { inset: 0 0 auto auto; width: var(--strip); background: none; backdrop-filter: none; }
+:root[lang="zh-CN"] .site-header::before, :root[lang="zh-CN"] main::before { inset: 0 0 0 auto; border-right: 0; border-left: 1px solid var(--line); }
+:root[lang="zh-CN"] .bookshelf { left: auto; right: 0; }
+:root[lang="zh-CN"] .hero { height: 100svh; min-height: 0; display: block; padding: 0; text-align: left; touch-action: manipulation; }
+:root[lang="zh-CN"] .hero-copy { position: absolute; inset: 0 var(--strip) 0 0; width: auto; display: flex; flex-direction: row-reverse; gap: max(12px, clamp(28px, 4vw, 56px) - 2 * clamp(13px, 1.1vw, 15px)); padding: clamp(48px, 10svh, 96px) max(8px, clamp(20px, 3vw, 44px) - 2 * clamp(13px, 1.1vw, 15px)) clamp(40px, 8svh, 72px) clamp(16px, 4vw, 64px); }
+/* A phone has no room for a full slip's width beside the spine: the title and the slips go as far right as they can without touching. */
+@media (max-width: 620px) { :root[lang="zh-CN"] .hero-copy { gap: 8px; padding-right: 6px; padding-left: 6px; } }
+/* The seal signs the page from its bottom right corner, the phone's safe area allowed for. */
+.shelf-seal { position: fixed; right: 6px; bottom: calc(6px + env(safe-area-inset-bottom, 0px)); width: 8.5px; height: 8.5px; background: var(--ink); -webkit-mask: url("/assets/name-zh-seal-shuowen.png") center / contain no-repeat; mask: url("/assets/name-zh-seal-shuowen.png") center / contain no-repeat; }
+@media (max-width: 620px) { .shelf-seal { width: 7px; height: 7px; } }
+:root[lang="zh-CN"] .typed { flex: 1; min-width: 0; width: auto; margin: 0; overflow: auto hidden; scrollbar-width: none; writing-mode: vertical-rl; font-size: clamp(13px, 1.1vw, 15px); line-height: 2; }
+/* Bamboo slips: one slip per column, 2em wide like the line. They sit on the box that scrolls inside .typed, with the text,
+   because phone browsers can't be trusted with background-attachment: local.
+   The drawing holds 37 slips (work\slips\make_slips.py), so 37 slip widths repeat it. components.jsx measures --slip and --slip-x from the real columns.
+   The two cords are in that drawing too, under the slips, rising and falling with them. */
+:root[lang="zh-CN"] .typed { color: var(--slip-ink); }
+/* WeChat's phone browser still draws the scrollbar along the bottom, below the slips. It sits in this extra padding, which is cut off from view. */
+:root[lang="zh-CN"] .typed::-webkit-scrollbar { display: none; }
+:root[lang="zh-CN"] .typed { padding-bottom: 20px; margin-bottom: -20px; clip-path: inset(0 0 20px 0); }
+:root[lang="zh-CN"] .typed-scroll { will-change: transform; box-sizing: border-box; min-width: 100%; padding: 2.75em 0; --slip: 2em; --slip-x: 0px; background-image: var(--slips); background-size: calc(var(--slip) * 37) 100%; background-position: right var(--slip-x) top; background-repeat: repeat-x; }
+/* One blank slip stays at the left of the writing, so the newest column is in view while the slips move on. A real box, because Safari leaves padding out of the scrolling width. */
+:root[lang="zh-CN"] .typed-scroll::after { content: ""; display: block; width: var(--slip); height: 1px; }
+/* As on the old slips: no indent, no blank slip. A new paragraph starts at the top of the next slip; the rest of the last one stays bare. */
+:root[lang="zh-CN"] .typed-passage { margin-top: 0 !important; }
+/* Only the writing fades at the end of a round; the slips stay. */
+:root[lang="zh-CN"] .typed.is-fading { opacity: 1; }
+:root[lang="zh-CN"] .typed.is-fading p { opacity: 0; transition: opacity 1.2s ease; }
+@media (max-width: 620px) { :root[lang="zh-CN"] .typed { font-size: 12px; } }
+/* The passage shows in traditional characters; the quoted original of the Laozi as small seal images (崇羲篆體: work\fonts\build_seal_glyphs.py). */
+:root[lang="zh-CN"] .typed { font-family: "Noto Serif TC", "Noto Serif SC", serif; }
+/* Ordinary text is one step smaller than the headings and the seal images; its line height makes up for it, so every column keeps the same width. */
+:root[lang="zh-CN"] .typed-scroll p { font-size: .84em; line-height: 2.381; font-weight: 500; color: #140f06; }
+:root[lang="zh-CN"] .typed-scroll p.typed-heading { font-size: 1em; line-height: 2; }
+/* Fine small type reads greyer than the bold seal strokes in the same ink, so the ordinary text is a little heavier and darker. */
+.seal { font-size: 1.19em; line-height: 1; color: var(--slip-ink); }
+/* Finished lines are kept out of the layout of the one being typed, which a long piece would otherwise slow down. */
+:root[lang="zh-CN"] .typed-scroll p:not(:last-of-type) { contain: layout style; }
+.typed-heading { font-weight: 600; }
+/* A heading's type is already the seal images' size. */
+:root[lang="zh-CN"] .typed-heading .seal { font-size: 1em; }
+/* Ordinary type beside the seal: spaced to the images' step and set down so each character faces its image. components.jsx measures the values. */
+:root[lang="zh-CN"] .typed-scroll p.typed-gloss { letter-spacing: var(--gloss-gap); padding-top: var(--gloss-lead); white-space: nowrap; }
+/* A character fades in over about seven characters' typing time. */
+@keyframes ink { from { opacity: 0; } }
+.ink, .seal-glyph { animation: ink 1.4s ease-in-out; }
+/* Placed from the side of the column, not on the text baseline, which browsers put differently: half of the line's spare width sits on the right. components.jsx measures the values. */
+.seal-glyph { display: inline-block; width: var(--seal-size); height: var(--seal-size); margin: 0 var(--seal-side) var(--seal-gap) 0; vertical-align: top; fill: currentColor; }
+
+/* Noto Serif TC centres its punctuation, as Taiwan's books do. Modern prose takes the mainland cut, at the foot of its place: only these glyphs, cut from Noto Serif SC (OFL). */
+@font-face { font-family: "Prose Punct"; src: url("/assets/punct-sc.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+FF0C,U+3002,U+3001,U+FF1B,U+FF1A,U+FF1F,U+FF01,U+201C,U+201D,U+2018,U+2019,U+FF08,U+FF09,U+300A,U+300B; }
+/* The home page is modern prose: across the page on the plain ground, in its own scrolling box, with no slips. The books above keep theirs. */
+:root .hero.is-prose .hero-copy { display: block; padding: 0; }
+:root .hero.is-prose .typed { position: absolute; inset: 0; width: auto; margin: 0; padding: clamp(40px, 9svh, 88px) clamp(18px, 6vw, 72px) 22svh; overflow: hidden auto; clip-path: none; writing-mode: horizontal-tb; color: var(--ink); font-family: "Prose Punct", "Noto Serif TC", "Noto Serif SC", serif; font-size: calc((clamp(14px, 1.15vw, 17px) - 2px) * var(--ring-scale, 1)); line-height: 1.9; }
+:root .hero.is-prose .typed-scroll { min-width: 0; max-width: 42em; margin-inline: auto; padding: 0; background: none; }
+/* The type is drawn back by the same scale as the rings (app.jsx), so a reader's large WeChat setting does not double it. */
+/* A computer has room for twice the measure; a phone keeps its own. */
+@media (min-width: 621px) {
+  :root .hero.is-prose .typed { padding-inline: clamp(36px, 6vw, 144px); }   /* side margins doubled, all prose (John 2026-11-25) */
+  :root .hero.is-prose .typed-scroll { max-width: 84em; }
+}
+:root .hero.is-prose .typed-scroll::after { display: none; }
+:root .hero.is-prose .typed-scroll p { font-size: 1em; line-height: 1.9; font-weight: 400; color: var(--ink); }
+:root .hero.is-prose .typed-passage { margin-top: .9em !important; }
+:root .hero.is-prose .typed-scroll p.typed-heading { margin: 0 0 1.6em !important; font-size: calc(1.4em + .8px); line-height: 1.5; font-weight: 600; text-align: center; text-align-last: center; }
+:root .hero.is-prose .typed-scroll p.typed-source { margin-top: 2em !important; font-size: .85em; letter-spacing: 0; text-align: right; text-align-last: right; text-wrap: balance; color: var(--text-soft); }
+/* A credit under the title stands with it, and each chapter's title sets its chapter off from the last. */
+:root .hero.is-prose .typed-scroll p.typed-heading + p.typed-source { margin: -.4em 0 3.2em !important; text-align: center; text-align-last: center; }
+:root .hero.is-prose .typed-scroll p + p.typed-heading { margin-top: 2.2em !important; }
+/* English prose sits to the right of the spine and reads best set flush left. */
+.hero.is-prose { height: 100svh; min-height: 0; display: block; padding: 0; text-align: left; touch-action: manipulation; }
+:root[lang="en"] .hero.is-prose .hero-copy { position: absolute; inset: 0 0 0 var(--strip); width: auto; }
+:root[lang="en"] .hero.is-prose .typed { font-family: "Source Serif 4", Georgia, serif; font-size: calc((clamp(15px, 1.2vw, 18px) - 2px) * var(--ring-scale, 1)); line-height: 1.75; letter-spacing: 0; text-shadow: none; text-align: left; }
+:root[lang="en"] .hero.is-prose .typed-scroll p { line-height: 1.75; }
+/* Latin letters are narrow: a line much longer than this is hard to follow. */
+:root[lang="en"] .hero.is-prose .typed-scroll { max-width: 46em; }
+:root[lang="en"] .site-header { inset: 0 auto auto 0; width: var(--strip); background: none; backdrop-filter: none; }
+/* An English name reads across, in a box beside the spine. */
+:root[lang="en"] .bookshelf { overflow: visible; }
+:root[lang="en"] .shelf-cell + .shelf-name { position: absolute; left: calc(100% + 8px); transform: none; margin: -1.9em 0 0; padding: 5px 9px; border: 1px solid var(--line); writing-mode: horizontal-tb; font: 600 calc(13px * var(--ring-scale, 1))/1.3 "Source Serif 4", Georgia, serif; letter-spacing: 0; }
+.is-prose .typed-heading::after { content: ""; display: block; width: clamp(90px, 13vw, 180px); height: 2px; margin: .55em auto 0; border-radius: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: breathe 4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Notes: the ring at the foot of the spine opens a form over the page. Same paper, ink and accent as the rest. */
+.notes-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, var(--paper) 70%, transparent); backdrop-filter: blur(6px); }
+.notes { width: min(480px, 100%); display: grid; gap: 10px; padding: 20px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font: 400 7px/1.6 var(--serif); box-shadow: 0 10px 40px rgba(0, 0, 0, .25); }
+.notes p { margin: 0; }
+/* John, 2026-11-07: the title stays as it was; all else one size smaller. */
+.notes-title { font-weight: 600; font-size: 8.25px; }   /* 留言框字号减半（John 2026-11-18） */
+.notes-hint, .notes-said { color: var(--text-soft); font-size: .9em; }
+.notes-said { color: var(--accent); }
+.notes :is(textarea, input) { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper-deep); color: var(--ink); font: inherit; font-size: 7.5px; resize: vertical; }
+/* iPhone Safari zooms the page into any field under 16px when it is tapped, so there it stays at 16px. */
+@supports (-webkit-touch-callout: none) { .notes :is(textarea, input) { font-size: 16px; } }
+/* John, 2026-11-07: the reader's box takes no colour, also when focused or when text in it is selected. */
+.notes :is(textarea, input):focus { outline: 1px solid var(--muted); border-color: var(--muted); }
+.notes :is(textarea, input)::selection { background: var(--muted); color: var(--paper); }
+.notes .notes-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.notes-buttons { display: flex; justify-content: flex-end; gap: 10px; }
+.notes-buttons button { padding: .4em 1.2em; border: 1px solid var(--muted); border-radius: 4px; background: transparent; font: inherit; cursor: pointer; }
+.notes-buttons .notes-send { border-color: var(--accent); background: var(--accent); color: #fff; }
+.notes-buttons button:disabled { opacity: .5; cursor: default; }
+
+/* The reading area takes double taps for itself (whole text / back to typing): no double-tap zoom there; pinching still zooms. John 2026-11-18. */
+.hero { touch-action: manipulation; }
+
+/* The column 问道 heads the spine in a group of its own, a rule beneath it (John 2026-11-25). Its ring holds two characters. */
+.bookshelf .shelf-column + ul { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); margin-inline: 22%; }
+/* Its two characters stand one above the other, at the single rings' size: the ring grows into an upright capsule along the spine. */
+.shelf-cell.is-two { height: auto; padding: 3px 0; border-radius: 999px; }
+.shelf-cell.is-two .ring-char { writing-mode: vertical-rl; text-orientation: upright; line-height: 1; letter-spacing: 1px; }
+.shelf-column .shelf-name { display: flex; gap: 7px; }
+:root[lang="en"] .shelf-column .shelf-name { flex-direction: column; gap: 3px; }
+
+/* The column 问道 (John 2026-11-25): the subtitle follows the title after its dash at half size; section headings (一、二…)
+   and the headings within a section (1. 2. …) stand at the left, below the title's rank. */
+.typed-heading .typed-sub { display: inline-block; font-size: .5em; font-weight: 500; white-space: nowrap; }   /* kept whole: on a narrow screen it goes to the next line as one */
+:root .hero.is-prose .typed-scroll p.typed-subhead { margin: 2.2em 0 .7em !important; font-size: 1.12em; line-height: 1.6; font-weight: 600; text-align: left; text-align-last: left; }
+:root .hero.is-prose .typed-scroll p.typed-subhead2 { margin: 1.6em 0 .5em !important; font-size: 1em; line-height: 1.6; font-weight: 600; text-align: left; text-align-last: left; }
+
+
+/* L5: early static LCP; hidden as soon as the React island has typed its first text. */
+.static-lead {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-items: start center;
+  padding: calc(40svh - 40px) clamp(24px, 8vw, 120px) 80px;
+  background: var(--paper, #f4efe4);
+  color: var(--ink, #171613);
+  text-align: center;
+}
+.static-lead h1 { font-size: clamp(22px, 2.4vw, 34px); font-weight: 600; margin: 0 0 1em; }
+.static-lead p { max-width: 42em; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.9; text-align: justify; margin: 0; }
+html[data-app-ready="true"] .static-lead { display: none; }
+:root[data-theme="dark"] .static-lead { background: #171613; color: #f4efe4; }

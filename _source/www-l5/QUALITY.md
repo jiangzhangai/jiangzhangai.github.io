@@ -1,0 +1,23 @@
+# L5 quality snapshot
+
+- Date: 2026-12-12
+- Preview: local `http://127.0.0.1:4321/` (Python static server, no gzip/brotli)
+- Lighthouse:
+  - Performance: 100
+  - Accessibility: 100
+  - Best Practices: 100
+  - SEO: 100
+- Metrics:
+  - FCP: 0.9s
+  - LCP: 0.9s
+  - TBT: 0ms
+  - CLS: 0
+  - Total transfer: 2,045 KiB (uncompressed local server)
+- Axe: 0 violations on `/`, `/en/`, `/books/lao/`
+- Optimizations:
+  - Static first-screen lead: LCP no longer waits for React.
+  - `client:idle` for the React island.
+  - `seal_glyphs` removed from home; only loaded with a seal piece.
+  - Home playlist split from 422KB pieces; pieces load only on book selection.
+  - Fonts self-hosted; font CSS async.
+  - Seal glyphs: `seal_laozi.js` initializes `SEAL_GLYPHS/SEAL_VIEW` itself; verified by clicking 老 → 《老子》, 4 seal glyphs rendered, no errors.

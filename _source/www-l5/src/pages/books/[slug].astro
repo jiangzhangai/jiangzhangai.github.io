@@ -1,0 +1,60 @@
+---
+import "../../styles.css";
+import { PIECES_ZH } from "../../data-pieces.js";
+
+const items = [
+  { slug: "lao", key: "老", title: "《老子》", en: "Laozi" },
+  { slug: "zhuang", key: "庄", title: "《庄子》", en: "Zhuangzi" },
+  { slug: "kaozheng", key: "考", title: "先秦经典考证", en: "Pre-Qin Classics" },
+  { slug: "wendao-1", key: "问1", title: "问道一：什么是道？", en: "Asking the Way 1" },
+];
+
+export function getStaticPaths() {
+  return [
+
+  { slug: "lao", key: "老", title: "《老子》", en: "Laozi" },
+  { slug: "zhuang", key: "庄", title: "《庄子》", en: "Zhuangzi" },
+  { slug: "kaozheng", key: "考", title: "先秦经典考证", en: "Pre-Qin Classics" },
+  { slug: "wendao-1", key: "问1", title: "问道一：什么是道？", en: "Asking the Way 1" },
+
+  ].map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const clean = (s) => s.replace(/[\ue000-\ue0ff]/g, "");
+const lines = (PIECES_ZH[item.key] || []).map(clean).filter(Boolean);
+const canonical = `https://www.jiangzhang.ca/books/${item.slug}/`;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={`${item.title} — 中华先秦哲学思想研究`} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="zh-Hans" href={canonical} />
+    <link rel="alternate" hreflang="en" href={`https://www.jiangzhang.ca/en/books/${item.slug}/`} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="/fonts/fonts.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="/fonts/fonts.css" /></noscript>
+    <title>{item.title} · 中华先秦哲学思想研究</title>
+    <style>
+      :root { color-scheme: dark; }
+      body { margin: 0; background: #171613; color: #f4efe4; font-family: "Noto Serif SC", "Noto Serif TC", serif; }
+      main { max-width: 46em; margin: 0 auto; padding: 8vh 24px 12vh; }
+      h1 { font-size: clamp(22px, 3vw, 34px); font-weight: 600; margin: 0 0 2em; }
+      p { font-size: 16px; line-height: 1.9; margin: 0 0 1em; text-align: justify; }
+      a { color: inherit; }
+      .back { display: inline-block; margin-bottom: 3em; color: #b9b0a0; text-decoration: none; }
+      .back:hover { color: #f4efe4; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/">← 中华先秦哲学思想研究</a>
+      <h1>{item.title}</h1>
+      {lines.map((line) => <p>{line}</p>)}
+    </main>
+  </body>
+</html>

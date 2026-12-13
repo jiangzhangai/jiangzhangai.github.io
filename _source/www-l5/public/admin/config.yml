@@ -1,0 +1,60 @@
+backend:
+  name: github
+  repo: jiangzhangai/jiangzhangai.github.io
+  branch: main
+  base_url: https://jz-cms-auth.jiangzhang-cms.workers.dev
+  auth_endpoint: auth
+
+site_url: https://www.jiangzhang.ca/
+display_url: https://www.jiangzhang.ca/
+logo:
+  src: /favicon.png
+  show_in_header: true
+
+media_folder: "_source/www-l5/public/assets"
+public_folder: "/assets"
+
+collections:
+  - name: copy_zh
+    label: 涓枃涓夌瘒
+    files:
+      - name: home_zh
+        label: 鍗庡鍙ら亾婧簮
+        file: "_source/work/playlist/home_zh.txt"
+        format: raw
+        fields:
+          - { name: body, label: 姝ｆ枃, widget: text }
+      - name: kaozheng_zh
+        label: 鍏堢Е缁忓吀鑰冭瘉
+        file: "_source/work/playlist/kaozheng_zh.txt"
+        format: raw
+        fields:
+          - { name: body, label: 姝ｆ枃, widget: text }
+      - name: wendao_zh
+        label: 闂亾涓€锛氫粈涔堟槸閬擄紵
+        file: "_source/work/playlist/wendao_001_zh.txt"
+        format: raw
+        fields:
+          - { name: body, label: 姝ｆ枃, widget: text }
+
+  - name: copy_en
+    label: English
+    files:
+      - name: home_en
+        label: Tracing the Ancient Way of China
+        file: "_source/work/playlist/home_en.txt"
+        format: raw
+        fields:
+          - { name: body, label: Body, widget: text }
+      - name: kaozheng_en
+        label: Pre-Qin Classics
+        file: "_source/work/playlist/kaozheng_en.txt"
+        format: raw
+        fields:
+          - { name: body, label: Body, widget: text }
+      - name: wendao_en
+        label: Asking the Way 1
+        file: "_source/work/playlist/wendao_001_en.txt"
+        format: raw
+        fields:
+          - { name: body, label: Body, widget: text }

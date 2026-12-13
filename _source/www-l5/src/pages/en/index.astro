@@ -1,0 +1,42 @@
+---
+import "../../styles.css";
+import App from "../../app.jsx";
+import { PLAYLIST_EN } from "../../data.jsx";
+const lines = (PLAYLIST_EN && PLAYLIST_EN[0]) || [];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Pre-Qin Chinese philosophy, studied and applied." />
+    <meta property="og:site_name" content="Pre-Qin Chinese Philosophy" />
+    <meta property="og:title" content="Pre-Qin Chinese Philosophy" />
+    <meta property="og:description" content="Pre-Qin Chinese philosophy, studied and applied." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.jiangzhang.ca/en/" />
+    <meta name="theme-color" content="#171613" />
+    <link rel="canonical" href="https://www.jiangzhang.ca/en/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.jiangzhang.ca/" />
+    <link rel="alternate" hreflang="en" href="https://www.jiangzhang.ca/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.jiangzhang.ca/" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="/fonts/fonts.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="/fonts/fonts.css" /></noscript>
+    <title>Pre-Qin Chinese Philosophy</title>
+  </head>
+  <body>
+    <div id="root">
+      <App client:idle initialLang="en" />
+      <div class="static-lead" data-static-lead>
+        <h1>Pre-Qin Chinese Philosophy</h1>
+        <p>{lines[1] || lines[0]}</p>
+      </div>
+    </div>
+    <article hidden aria-hidden="true" data-ssr-content>
+      {lines.map((line) => <p>{line}</p>)}
+    </article>
+    <noscript>This site requires JavaScript.</noscript>
+  </body>
+</html>

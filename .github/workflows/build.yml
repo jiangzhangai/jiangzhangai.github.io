@@ -1,0 +1,41 @@
+name: Build and publish L5
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_source/work/playlist/**"
+      - "_source/www-l5/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: _source/www-l5/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install opencc-python-reimplemented
+      - run: npm ci --prefix _source/www-l5
+      - run: python _source/work/playlist/build_l5.py
+      - run: npm run build --prefix _source/www-l5
+      - name: Publish dist to repository root
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          shopt -s extglob
+          rm -rf -- !(.git|_source|.github)
+          cp -a _source/www-l5/dist/. .
+          git add -A
+          git commit -m "Build L5 from CMS content" || exit 0
+          git push
