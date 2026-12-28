@@ -6,7 +6,7 @@ const items = [
   { slug: "lao", key: "老", title: "Laozi", zh: "《老子》" },
   { slug: "zhuang", key: "庄", title: "Zhuangzi", zh: "《庄子》" },
   { slug: "kaozheng", key: "考", title: "Pre-Qin Classics", zh: "先秦经典考证" },
-  { slug: "wendao-1", key: "问1", title: "Asking the Way 1", zh: "问道一" },
+  { slug: "wendao-1", key: "问1", title: "Asking the Way 1: What Is the Dao?", zh: "问道一" },
 ];
 
 export function getStaticPaths() {
@@ -15,14 +15,14 @@ export function getStaticPaths() {
   { slug: "lao", key: "老", title: "Laozi", zh: "《老子》" },
   { slug: "zhuang", key: "庄", title: "Zhuangzi", zh: "《庄子》" },
   { slug: "kaozheng", key: "考", title: "Pre-Qin Classics", zh: "先秦经典考证" },
-  { slug: "wendao-1", key: "问1", title: "Asking the Way 1", zh: "问道一" },
+  { slug: "wendao-1", key: "问1", title: "Asking the Way 1: What Is the Dao?", zh: "问道一" },
 
   ].map((item) => ({ params: { slug: item.slug }, props: { item } }));
 }
 
 const { item } = Astro.props;
 const clean = (s) => s.replace(/[\ue000-\ue0ff]/g, "");
-const lines = (PIECES_EN[item.key] || []).map(clean).filter(Boolean);
+const lines = (PIECES_EN[item.key] || []).map(clean).filter(Boolean).filter((line, i) => i || line !== item.title); // The heading already shows the title.
 const canonical = `https://www.jiangzhang.ca/en/books/${item.slug}/`;
 ---
 
@@ -43,6 +43,7 @@ const canonical = `https://www.jiangzhang.ca/en/books/${item.slug}/`;
       :root { color-scheme: dark; }
       body { margin: 0; background: #171613; color: #f4efe4; font-family: "Source Serif 4", Georgia, serif; }
       main { max-width: 46em; margin: 0 auto; padding: 8vh 24px 12vh; }
+      main::before { display: none; } /* The home page spine strip would cover the text here. */
       h1 { font-size: clamp(24px, 3vw, 36px); font-weight: 600; margin: 0 0 2em; }
       p { font-size: 17px; line-height: 1.8; margin: 0 0 1.1em; text-align: left; }
       a { color: inherit; }

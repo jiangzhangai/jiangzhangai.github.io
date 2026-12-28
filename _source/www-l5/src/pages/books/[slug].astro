@@ -22,7 +22,7 @@ export function getStaticPaths() {
 
 const { item } = Astro.props;
 const clean = (s) => s.replace(/[\ue000-\ue0ff]/g, "");
-const lines = (PIECES_ZH[item.key] || []).map(clean).filter(Boolean);
+const lines = (PIECES_ZH[item.key] || []).map(clean).filter(Boolean).filter((line, i) => i || line !== item.title); // The heading already shows the title.
 const canonical = `https://www.jiangzhang.ca/books/${item.slug}/`;
 ---
 
@@ -43,6 +43,7 @@ const canonical = `https://www.jiangzhang.ca/books/${item.slug}/`;
       :root { color-scheme: dark; }
       body { margin: 0; background: #171613; color: #f4efe4; font-family: "Noto Serif SC", "Noto Serif TC", serif; }
       main { max-width: 46em; margin: 0 auto; padding: 8vh 24px 12vh; }
+      main::before { display: none; } /* The home page spine strip would cover the text here. */
       h1 { font-size: clamp(22px, 3vw, 34px); font-weight: 600; margin: 0 0 2em; }
       p { font-size: 16px; line-height: 1.9; margin: 0 0 1em; text-align: justify; }
       a { color: inherit; }

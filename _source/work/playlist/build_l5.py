@@ -56,22 +56,9 @@ def for_display(line):
     return line
 
 
+# The source is written as shown: the original text in traditional characters, the rest in simplified.
 def column_zh(lines):
-    def traditional(run):
-        text = TO_TRADITIONAL.convert(run[0])
-        for wrong, right in TRADITIONAL_FIXES.items():
-            text = text.replace(wrong, right)
-        return text
-
-    out = []
-    for line in lines:
-        for mark, code in (("### ", "\ue005"), ("## ", "\ue004"), ("# ", "\ue002")):
-            if line.startswith(mark):
-                out.append(code + line[len(mark):])
-                break
-        else:
-            out.append(re.sub("\u201c[^\u201d]*\u201d", traditional, line))
-    return out
+    return column_en(lines)
 
 
 def column_en(lines):
